@@ -1,0 +1,27 @@
+
+
+<!-- <div>
+  <button (click)="newProject()" class="bg-green-600">New Project</button>
+  <app-project></app-project>
+</div>
+@for(let i = 0; i < projects.length; i++) {
+} -->
+<div class="flex justify-center mx-3">
+  <div class="w-full max-w-250">
+    <div class="sticky top-0 bg-white"></div>
+    <nav class="sticky top-0 bg-black rounded-md my-2 ">
+      <div class="flex flex-row justify-between p-3">
+        <div class="text-3xl font-extrabold text-white">MockForge</div>
+        <!-- <div><b><button class="bg-green-500 text-white p-2 rounded-md hover:bg-green-700 hover:scale-95" (click)="toggleNewProjectForm()">+ New Project</button></b></div> -->
+        <div><b><button class="bg-green-500 text-white p-2 rounded-md hover:bg-green-700 hover:scale-95" (click)="toggleProjectForm()">+ New Project</button></b></div>
+      </div>
+    </nav>
+
+    @if(showNewProjectForm()) {
+      <app-forms (closeProjectForm)="toggleProjectForm()"></app-forms>
+    }
+
+    <app-projects (closeProjectForm)="toggleProjectForm()"></app-projects>
+  </div>
+    
+</div>

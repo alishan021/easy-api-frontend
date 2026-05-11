@@ -1,0 +1,38 @@
+
+<div class="p-3 border rounded-md">
+    
+    @if(projects().length > 0){
+        @for (project of projects(); track project._id) {
+            
+            <div class="border p-3 m-3 rounded">
+                <h4 class="font-bold text-[20px]">{{ project.projectName }}</h4> 
+                <p>{{ project.projectDescription }}</p>
+                <hr>
+                <div>
+                    @for (rl of project.requestLines; track rl._id) {
+                        <div class="flex flex-row justify-between mx-2 border p-2 m-2">
+                            <div><span>{{ rl.httpMethod }}</span> - <span>{{ rl.URLPath }}</span></div>
+                            <div>
+                                <ul class="list-none flex flex-row gap-3">
+                                    <li >200</li>
+                                    <!-- <li class="cursor-pointer">Edit</li> -->
+                                    <li class="cursor-pointer self-center hover:scale-150"><svg [size]="16" lucideTrash></svg></li>
+                                    <li class="cursor-pointer self-center hover:scale-150"><svg [size]="16" lucideEdit></svg></li>
+                                    <li class="cursor-pointer self-center hover:scale-150"><svg [size]="16" lucideCopy></svg></li>
+                                </ul>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="m-2"><b><button class="bg-black text-white w-full p-1 hover:bg-green-700 cursor-pointer hover:scale-99 rounded">+ Add Endpoint</button></b></div>
+            </div>
+        }
+    }@else {
+        <div >
+            <div class="text-center font-semibold"><span>No Projects found, Create one</span></div>
+            <div class="m-2"><b><button class="bg-green-500 text-white w-full p-1 hover:bg-green-700 cursor-pointer rounded-md" (click)="closeProjectFormEvent(true)">+ Add Project</button></b></div>
+        </div>
+   }
+
+</div>
